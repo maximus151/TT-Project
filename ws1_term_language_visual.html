@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WS1 — Language of Risk: Addictive Design Terminology Across DSA Risk Assessment Reports</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --bg: #0e0f14;
+    --surface: #16181f;
+    --border: #252830;
+    --accent: #c8a96e;
+    --accent2: #5b8fa8;
+    --accent3: #7b6ea0;
+    --text-primary: #e8e4dc;
+    --text-secondary: #8b8780;
+    --text-dim: #4a4840;
+
+    /* Platform colours */
+    --col-youtube:   #d44040;
+    --col-x:         #5b8fa8;
+    --col-temu:      #e07b3a;
+    --col-tiktok:    #7b6ea0;
+    --col-snapchat:  #c8a96e;
+    --col-shein:     #5a9e7a;
+    --col-aliexpress:#d4607a;
+    --col-instagram: #9b6bb0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: 'IBM Plex Sans', sans-serif;
+    min-height: 100vh;
+    padding: 48px 40px;
+  }
+
+  .page-header {
+    max-width: 1200px;
+    margin: 0 auto 48px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 32px;
+  }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 3vw, 36px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--text-primary);
+    max-width: 700px;
+  }
+
+  h1 em {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .subtitle {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 300;
+    max-width: 680px;
+    line-height: 1.6;
+  }
+
+  .meta-row {
+    display: flex;
+    gap: 32px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .meta-item {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+  }
+
+  .meta-item span {
+    color: var(--text-secondary);
+  }
+
+  /* ── BUBBLE CHART ── */
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .chart-area {
+    max-width: 1200px;
+    margin: 0 auto 64px;
+  }
+
+  #bubble-svg {
+    width: 100%;
+    overflow: visible;
+  }
+
+  /* ── STACKED BAR ── */
+  .stacked-section {
+    max-width: 1200px;
+    margin: 0 auto 64px;
+  }
+
+  .stacked-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .stacked-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 400;
+  }
+
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+
+  .bar-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--text-secondary);
+    width: 230px;
+    flex-shrink: 0;
+    text-align: right;
+    letter-spacing: 0.02em;
+  }
+
+  .bar-label em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .bar-track {
+    flex: 1;
+    height: 28px;
+    background: var(--surface);
+    border-radius: 3px;
+    overflow: hidden;
+    display: flex;
+    position: relative;
+  }
+
+  .bar-segment {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    transition: opacity 0.2s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bar-segment:hover { opacity: 0.85; }
+
+  .bar-total {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    width: 40px;
+    flex-shrink: 0;
+  }
+
+  /* ── LEGEND ── */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    max-width: 1200px;
+    margin: 0 auto 48px;
+    border: none;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── TOOLTIP ── */
+  #tooltip {
+    position: fixed;
+    background: #1e2028;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 12px;
+    color: var(--text-primary);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s;
+    z-index: 100;
+    max-width: 280px;
+    line-height: 1.6;
+  }
+
+  #tooltip strong {
+    color: var(--accent);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* ── CONTEXT NOTE ── */
+  .context-note {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 24px;
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 4px 4px 0;
+  }
+
+  .context-note p {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  .context-note strong {
+    color: var(--text-primary);
+  }
+
+  /* section heading */
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 8px;
+  }
+  .section-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 28px;
+    max-width: 680px;
+  }
+</style>
+</head>
+<body>
+
+<div id="tooltip"></div>
+
+<!-- ── PAGE HEADER ── -->
+<header class="page-header">
+  <div class="eyebrow">Workstream 1 · Subject Matter Risks · DSA Risk Assessment Reports</div>
+  <h1>The <em>Language</em> of Risk:<br>Addictive Design Terminology Across Platforms</h1>
+  <p class="subtitle">Analysis of verbatim excerpts and paraphrased references captured from publicly available DSA Annual Risk Assessment Reports (Years 1–3). Each term reflects language used by platforms themselves to characterise risks related to excessive, compulsive or addiction-like use.</p>
+  <div class="meta-row">
+    <div class="meta-item">PLATFORMS ASSESSED <span>8</span></div>
+    <div class="meta-item">REPORT YEARS <span>2023 · 2024 · 2025</span></div>
+    <div class="meta-item">TOTAL TERM INSTANCES <span>106</span></div>
+    <div class="meta-item">SCOPE <span>VLOPs &amp; VLOSEs (excl. adult content)</span></div>
+    <div class="meta-item">PRIVILEGE STATUS <span>Privileged &amp; Confidential</span></div>
+  </div>
+</header>
+
+<!-- ── LEGEND ── -->
+<div class="chart-area">
+  <div class="section-label">Platform key</div>
+  <div class="legend" id="platform-legend"></div>
+</div>
+
+<!-- ── BUBBLE CHART ── -->
+<div class="chart-area">
+  <div class="section-heading">Term Prevalence by Platform</div>
+  <p class="section-desc">Each bubble represents one term. Bubble size = total instances across all report years. Colour = platform. Position on x-axis = number of distinct platforms using the term. Hover for detail.</p>
+  <svg id="bubble-svg" height="520"></svg>
+</div>
+
+<hr class="divider">
+
+<!-- ── STACKED BAR ── -->
+<div class="stacked-section">
+  <div class="stacked-header">
+    <div>
+      <div class="section-heading">Term Usage by Platform — Stacked Breakdown</div>
+      <p class="section-desc">Each row is a term. Bar segments show which platforms contribute instances. Sorted by number of platforms using the term.</p>
+    </div>
+  </div>
+  <div id="stacked-bars"></div>
+</div>
+
+<hr class="divider">
+
+<!-- ── CONTEXT NOTE ── -->
+<div class="context-note">
+  <p><strong>Methodological note:</strong> Term counts are derived from verbatim excerpts and factual paraphrases captured in the WS1 data workbook per the ToR. Instances reflect occurrences within the captured text, not exhaustive counts across full report documents. "Stimulate addiction" captures variants of the DSA Recital 83 formulation ("stimulate behavioural addictions of recipients of the service"). Analysis covers platforms with completed WS1 entries only; 9 platforms remain pending assessment.</p>
+</div>
+
+<script>
+const PLATFORMS = {
+  'YouTube':     { color: '#d44040', type: 'VLOP' },
+  'X (Twitter)': { color: '#5b8fa8', type: 'VLOP' },
+  'Temu':        { color: '#e07b3a', type: 'VLOP' },
+  'TikTok':      { color: '#9b6bb0', type: 'VLOP' },
+  'Snapchat':    { color: '#c8a96e', type: 'VLOP' },
+  'Shein':       { color: '#5a9e7a', type: 'VLOP' },
+  'AliExpress':  { color: '#d4607a', type: 'VLOP' },
+  'Instagram':   { color: '#7b8cc8', type: 'VLOP' },
+};
+
+// [term, platformBreakdown{platform: count}, numPlatforms, totalMentions, dsa_note]
+const TERM_DATA = [
+  {
+    term: 'mental well-being',
+    display: 'mental well-being',
+    note: 'Broad framing term; not specific to addictive design but appears in risk scope definitions',
+    platforms: { YouTube:0, 'X (Twitter)':5, Temu:5, TikTok:4, Snapchat:1, Shein:1, AliExpress:0, Instagram:0 },
+  },
+  {
+    term: 'behavioural addiction(s)',
+    display: 'behavioural addiction(s)',
+    note: 'DSA Recital 83 language; strongest acknowledgement of addiction framing',
+    platforms: { YouTube:10, 'X (Twitter)':1, Temu:0, TikTok:0, Snapchat:0, Shein:1, AliExpress:1, Instagram:0 },
+  },
+  {
+    term: 'screen time',
+    display: 'screen time',
+    note: 'Proxy term for engagement/usage; often used without direct addiction framing',
+    platforms: { YouTube:6, 'X (Twitter)':0, Temu:0, TikTok:5, Snapchat:1, Shein:0, AliExpress:0, Instagram:0 },
+  },
+  {
+    term: 'addiction',
+    display: 'addiction',
+    note: 'Raw use of "addiction" as a standalone noun (excl. compound terms)',
+    platforms: { YouTube:3, 'X (Twitter)':3, Temu:5, TikTok:0, Snapchat:0, Shein:0, AliExpress:0, Instagram:0 },
+  },
+  {
+    term: 'stimulate.*addiction',
+    display: 'stimulate [behavioural] addiction',
+    note: 'Direct rendering of DSA Recital 83 ("stimulate behavioural addictions of recipients")',
+    platforms: { YouTube:6, 'X (Twitter)':1, Temu:0, TikTok:0, Snapchat:1, Shein:1, AliExpress:2, Instagram:0 },
+  },
+  {
+    term: 'addictive behaviour(s)',
+    display: 'addictive behaviour(s)',
+    note: 'Variant phrasing; often appears in risk definition sections',
+    platforms: { YouTube:5, 'X (Twitter)':0, Temu:2, TikTok:0, Snapchat:1, Shein:2, AliExpress:0, Instagram:0 },
+  },
+  {
+    term: 'dark patterns',
+    display: 'dark patterns',
+    note: 'Design manipulation framing; X and Temu both use in risk sections',
+    platforms: { YouTube:0, 'X (Twitter)':4, Temu:2, TikTok:0, Snapchat:0, Shein:0, AliExpress:0, Instagram:0 },
+  },
+  {
+    term: 'excessive use',
+    display: 'excessive use',
+    note: 'Core ToR subject matter risk terminology',
+    platforms: { YouTube:2, 'X (Twitter)':1, Temu:0, TikTok:1, Snapchat:0, Shein:0, AliExpress:1, Instagram:0 },
+  },
+  {
+    term: 'excessive usage',
+    display: 'excessive usage',
+    note: 'Variant phrasing; appears in X (Twitter) risk sections',
+    platforms: { YouTube:0, 'X (Twitter)':4, Temu:0, TikTok:0, Snapchat:0, Shein:0, AliExpress:0, Instagram:0 },
+  },
+  {
+    term: 'compulsive use',
+    display: 'compulsive use',
+    note: 'ToR subject matter risk language; reflects highest-severity framing',
+    platforms: { YouTube:2, 'X (Twitter)':1, Temu:1, TikTok:0, Snapchat:0, Shein:0, AliExpress:0, Instagram:0 },
+  },
+  {
+    term: 'addictive design',
+    display: 'addictive design',
+    note: 'Explicit naming of design as the causal mechanism',
+    platforms: { YouTube:0, 'X (Twitter)':1, Temu:0, TikTok:1, Snapchat:0, Shein:1, AliExpress:0, Instagram:0 },
+  },
+  {
+    term: 'addictive features',
+    display: 'addictive features',
+    note: 'Feature-level framing of addiction risk',
+    platforms: { YouTube:0, 'X (Twitter)':0, Temu:0, TikTok:0, Snapchat:1, Shein:0, AliExpress:1, Instagram:0 },
+  },
+  {
+    term: 'extended use',
+    display: 'extended use',
+    note: 'Softer framing; appears in TikTok RA reports as indirect reference',
+    platforms: { YouTube:0, 'X (Twitter)':0, Temu:0, TikTok:2, Snapchat:0, Shein:0, AliExpress:0, Instagram:0 },
+  },
+  {
+    term: 'infinite scroll',
+    display: 'infinite scroll',
+    note: 'Named design feature linked to addiction risk; referenced by Temu',
+    platforms: { YouTube:0, 'X (Twitter)':0, Temu:2, TikTok:0, Snapchat:0, Shein:0, AliExpress:0, Instagram:0 },
+  },
+  {
+    term: 'impulse control',
+    display: 'impulse control',
+    note: 'Psychological framing for minor vulnerability; TikTok only',
+    platforms: { YouTube:0, 'X (Twitter)':0, Temu:0, TikTok:2, Snapchat:0, Shein:0, AliExpress:0, Instagram:0 },
+  },
+  {
+    term: 'self-regulation',
+    display: 'self-regulation',
+    note: 'Developmental framing for minor vulnerability; TikTok only',
+    platforms: { YouTube:0, 'X (Twitter)':0, Temu:0, TikTok:2, Snapchat:0, Shein:0, AliExpress:0, Instagram:0 },
+  },
+  {
+    term: 'problematic use',
+    display: 'problematic use',
+    note: 'Clinical/academic framing; Instagram only',
+    platforms: { YouTube:0, 'X (Twitter)':0, Temu:0, TikTok:0, Snapchat:0, Shein:0, AliExpress:0, Instagram:1 },
+  },
+];
+
+// Compute derived fields
+TERM_DATA.forEach(d => {
+  d.total = Object.values(d.platforms).reduce((a,b) => a+b, 0);
+  d.numPlatforms = Object.values(d.platforms).filter(v => v > 0).length;
+});
+
+TERM_DATA.sort((a,b) => b.numPlatforms - a.numPlatforms || b.total - a.total);
+
+// ── BUILD LEGEND ──
+const legendEl = document.getElementById('platform-legend');
+Object.entries(PLATFORMS).forEach(([name, info]) => {
+  legendEl.innerHTML += `
+    <div class="legend-item">
+      <div class="legend-dot" style="background:${info.color}"></div>
+      <span>${name} <span style="color:#4a4840;font-family:'IBM Plex Mono',monospace;font-size:10px">${info.type}</span></span>
+    </div>`;
+});
+
+// ── BUBBLE CHART ──
+const svg = document.getElementById('bubble-svg');
+const W = svg.parentElement.offsetWidth;
+const H = 520;
+svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+const PAD = { left: 80, right: 40, top: 40, bottom: 60 };
+const chartW = W - PAD.left - PAD.right;
+const chartH = H - PAD.top - PAD.bottom;
+
+const maxPlatforms = 5;
+const maxTotal = Math.max(...TERM_DATA.map(d=>d.total));
+
+// x: numPlatforms (1-5), y: cluster by band, size: total mentions
+// Use a packed simulation-lite: place by column, stack within column
+const cols = {};
+TERM_DATA.forEach(d => {
+  const cx = PAD.left + (d.numPlatforms - 1) / (maxPlatforms - 1) * chartW;
+  if (!cols[d.numPlatforms]) cols[d.numPlatforms] = [];
+  cols[d.numPlatforms].push({ ...d, cx });
+});
+
+const minR = 22, maxR = 58;
+function radius(total) {
+  return minR + (total / maxTotal) * (maxR - minR);
+}
+
+// Assign y positions per column (stack vertically)
+const bubbles = [];
+Object.entries(cols).forEach(([np, items]) => {
+  const n = items.length;
+  items.forEach((d, i) => {
+    const r = radius(d.total);
+    const spacing = chartH / (n + 1);
+    const cy = PAD.top + spacing * (i + 1);
+    bubbles.push({ ...d, r, cy });
+  });
+});
+
+// Draw axes
+const ns = 'http://www.w3.org/2000/svg';
+
+// x-axis grid lines
+for (let np = 1; np <= 5; np++) {
+  const x = PAD.left + (np-1)/(maxPlatforms-1)*chartW;
+  const line = document.createElementNS(ns, 'line');
+  line.setAttribute('x1', x); line.setAttribute('x2', x);
+  line.setAttribute('y1', PAD.top); line.setAttribute('y2', PAD.top + chartH);
+  line.setAttribute('stroke', '#252830'); line.setAttribute('stroke-width', '1');
+  line.setAttribute('stroke-dasharray', '4,4');
+  svg.appendChild(line);
+
+  const label = document.createElementNS(ns, 'text');
+  label.setAttribute('x', x);
+  label.setAttribute('y', PAD.top + chartH + 28);
+  label.setAttribute('text-anchor', 'middle');
+  label.setAttribute('fill', '#8b8780');
+  label.setAttribute('font-family', 'IBM Plex Mono, monospace');
+  label.setAttribute('font-size', '11');
+  label.textContent = np === 1 ? `${np} platform` : `${np} platforms`;
+  svg.appendChild(label);
+}
+
+// x-axis label
+const xLabel = document.createElementNS(ns, 'text');
+xLabel.setAttribute('x', PAD.left + chartW/2);
+xLabel.setAttribute('y', H - 4);
+xLabel.setAttribute('text-anchor', 'middle');
+xLabel.setAttribute('fill', '#4a4840');
+xLabel.setAttribute('font-family', 'IBM Plex Mono, monospace');
+xLabel.setAttribute('font-size', '10');
+xLabel.setAttribute('letter-spacing', '1');
+xLabel.textContent = '← NUMBER OF PLATFORMS USING TERM →';
+svg.appendChild(xLabel);
+
+const tooltip = document.getElementById('tooltip');
+
+// Draw bubbles
+bubbles.forEach(d => {
+  const g = document.createElementNS(ns, 'g');
+  g.style.cursor = 'default';
+
+  // Build pie segments for platform breakdown
+  const entries = Object.entries(d.platforms).filter(([,v])=>v>0);
+  const total = d.total;
+  let startAngle = -Math.PI/2;
+
+  if (entries.length === 1) {
+    const circle = document.createElementNS(ns, 'circle');
+    circle.setAttribute('cx', d.cx);
+    circle.setAttribute('cy', d.cy);
+    circle.setAttribute('r', d.r);
+    circle.setAttribute('fill', PLATFORMS[entries[0][0]].color);
+    circle.setAttribute('opacity', '0.85');
+    g.appendChild(circle);
+  } else {
+    entries.forEach(([platform, count]) => {
+      const angle = (count / total) * 2 * Math.PI;
+      const endAngle = startAngle + angle;
+      const x1 = d.cx + d.r * Math.cos(startAngle);
+      const y1 = d.cy + d.r * Math.sin(startAngle);
+      const x2 = d.cx + d.r * Math.cos(endAngle);
+      const y2 = d.cy + d.r * Math.sin(endAngle);
+      const large = angle > Math.PI ? 1 : 0;
+      const path = document.createElementNS(ns, 'path');
+      path.setAttribute('d', `M${d.cx},${d.cy} L${x1},${y1} A${d.r},${d.r} 0 ${large},1 ${x2},${y2} Z`);
+      path.setAttribute('fill', PLATFORMS[platform].color);
+      path.setAttribute('opacity', '0.85');
+      g.appendChild(path);
+      startAngle = endAngle;
+    });
+  }
+
+  // Outer ring
+  const ring = document.createElementNS(ns, 'circle');
+  ring.setAttribute('cx', d.cx);
+  ring.setAttribute('cy', d.cy);
+  ring.setAttribute('r', d.r);
+  ring.setAttribute('fill', 'none');
+  ring.setAttribute('stroke', '#0e0f14');
+  ring.setAttribute('stroke-width', '1.5');
+  g.appendChild(ring);
+
+  // Term label
+  const label = document.createElementNS(ns, 'text');
+  label.setAttribute('x', d.cx);
+  label.setAttribute('y', d.cy - 4);
+  label.setAttribute('text-anchor', 'middle');
+  label.setAttribute('fill', '#e8e4dc');
+  label.setAttribute('font-family', 'IBM Plex Sans, sans-serif');
+  label.setAttribute('font-size', Math.max(8, Math.min(11, d.r * 0.22)));
+  label.setAttribute('font-weight', '500');
+  label.setAttribute('pointer-events', 'none');
+
+  // Word wrap for label
+  const words = d.display.split(' ');
+  const lineH = Math.max(9, d.r * 0.24);
+  const lines = [];
+  let cur = '';
+  words.forEach(w => {
+    if ((cur + ' ' + w).length > 14 && cur) { lines.push(cur); cur = w; }
+    else cur = cur ? cur + ' ' + w : w;
+  });
+  lines.push(cur);
+  const startY = d.cy - ((lines.length-1) * lineH / 2) - 3;
+  lines.forEach((line, i) => {
+    const tspan = document.createElementNS(ns, 'tspan');
+    tspan.setAttribute('x', d.cx);
+    tspan.setAttribute('y', startY + i * lineH);
+    tspan.textContent = line;
+    label.appendChild(tspan);
+  });
+  g.appendChild(label);
+
+  // Total count label
+  const countLabel = document.createElementNS(ns, 'text');
+  countLabel.setAttribute('x', d.cx);
+  countLabel.setAttribute('y', d.cy + d.r * 0.52 + 4);
+  countLabel.setAttribute('text-anchor', 'middle');
+  countLabel.setAttribute('fill', 'rgba(232,228,220,0.5)');
+  countLabel.setAttribute('font-family', 'IBM Plex Mono, monospace');
+  countLabel.setAttribute('font-size', Math.max(8, Math.min(10, d.r * 0.2)));
+  countLabel.setAttribute('pointer-events', 'none');
+  countLabel.textContent = `n=${d.total}`;
+  g.appendChild(countLabel);
+
+  // Tooltip
+  g.addEventListener('mouseenter', (e) => {
+    const breakdown = Object.entries(d.platforms)
+      .filter(([,v])=>v>0)
+      .map(([p,v])=>`<span style="color:${PLATFORMS[p].color}">${p}</span>: ${v}`)
+      .join('<br>');
+    tooltip.innerHTML = `<strong>${d.display}</strong>${d.note}<br><br>${breakdown}`;
+    tooltip.style.opacity = '1';
+  });
+  g.addEventListener('mousemove', (e) => {
+    tooltip.style.left = (e.clientX + 16) + 'px';
+    tooltip.style.top = (e.clientY - 8) + 'px';
+  });
+  g.addEventListener('mouseleave', () => {
+    tooltip.style.opacity = '0';
+  });
+
+  svg.appendChild(g);
+});
+
+// ── STACKED BARS ──
+const stackedEl = document.getElementById('stacked-bars');
+const platformOrder = ['YouTube','X (Twitter)','Temu','TikTok','Snapchat','Shein','AliExpress','Instagram'];
+
+TERM_DATA.forEach(d => {
+  const total = d.total;
+  if (total === 0) return;
+
+  const segments = platformOrder
+    .filter(p => d.platforms[p] > 0)
+    .map(p => ({
+      platform: p,
+      count: d.platforms[p],
+      pct: (d.platforms[p] / total * 100).toFixed(1),
+      color: PLATFORMS[p].color,
+    }));
+
+  const segHTML = segments.map(s => {
+    const w = (s.count / total * 100).toFixed(2);
+    const showLabel = parseFloat(w) > 12;
+    return `<div class="bar-segment" 
+      style="width:${w}%;background:${s.color}" 
+      title="${s.platform}: ${s.count} instances">
+      ${showLabel ? `<span style="color:rgba(0,0,0,0.7);font-size:9px">${s.platform.split(' ')[0]}</span>` : ''}
+    </div>`;
+  }).join('');
+
+  const numLabel = d.numPlatforms === 1 ? `<em>${d.numPlatforms}</em> platform` : `<em>${d.numPlatforms}</em> platforms`;
+
+  stackedEl.innerHTML += `
+    <div class="bar-row">
+      <div class="bar-label">${d.display} · ${numLabel}</div>
+      <div class="bar-track">${segHTML}</div>
+      <div class="bar-total">${total}</div>
+    </div>`;
+});
+
+</script>
+</body>
+</html>
